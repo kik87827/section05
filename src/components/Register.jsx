@@ -10,7 +10,15 @@ const Register = () => {
 
   console.log(input);
 
-  const nameHandler = (e) => {
+  const onChange = (e) => {
+    console.log(e.target.name, e.target.value);
+    setInput({
+      ...input,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  /* const nameHandler = (e) => {
     setInput({
       ...input,
       name: e.target.value,
@@ -33,25 +41,35 @@ const Register = () => {
       ...input,
       intro: e.target.value,
     });
-  };
+  }; */
   return (
     <>
       <div>
-        <input placeholder="이름" onChange={nameHandler} value={input.name} />
+        <input
+          placeholder="이름"
+          onChange={onChange}
+          value={input.name}
+          name="name"
+        />
       </div>
       <div>
-        <input type="date" onChange={birthHandler} value={input.birth} />
+        <input
+          type="date"
+          onChange={onChange}
+          value={input.birth}
+          name="birth"
+        />
       </div>
       <div>
-        <select onChange={nationHandler} value={input.nation}>
+        <select onChange={onChange} value={input.nation} name="nation">
           <option value=""></option>
           <option value="kr">한국</option>
-          <option value="us">영국</option>
-          <option value="uk">미국</option>
+          <option value="uk">영국</option>
+          <option value="us">미국</option>
         </select>
       </div>
       <div>
-        <textarea onChange={infoHandler} value={input.intro} />
+        <textarea onChange={onChange} value={input.intro} name="intro" />
       </div>
     </>
   );
