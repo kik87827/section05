@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const Register = () => {
+  const countRef = useRef(0);
+  const inputRef = useRef();
+  console.log("Register 렌더링");
   const [input, setInput] = useState({
     name: "",
     birth: "",
@@ -11,11 +14,19 @@ const Register = () => {
   console.log(input);
 
   const onChange = (e) => {
-    console.log(e.target.name, e.target.value);
+    countRef.current++;
+    console.log(countRef.current);
     setInput({
       ...input,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const onSubmit = () => {
+    if (input.name === "") {
+      // 이름을 입력하는 DOM 요소 포커스
+      console.log(inputRef.current);
+    }
   };
 
   /* const nameHandler = (e) => {
@@ -48,6 +59,7 @@ const Register = () => {
         <input
           placeholder="이름"
           onChange={onChange}
+          ref={inputRef}
           value={input.name}
           name="name"
         />
@@ -71,6 +83,7 @@ const Register = () => {
       <div>
         <textarea onChange={onChange} value={input.intro} name="intro" />
       </div>
+      <button onClick={onSubmit}>제출</button>
     </>
   );
 };
